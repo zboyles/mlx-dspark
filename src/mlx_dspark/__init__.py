@@ -15,6 +15,12 @@ This package targets single-user local inference on Apple Silicon.
 
 __version__ = "0.1.0"
 
+# Imported first for its import-time side effect: it patches transformers'
+# _LazyAutoMapping.register so that importing mlx_lm (below/transitively) does
+# not crash on mlx_lm's string-keyed AutoTokenizer.register call. Must precede
+# every other import that touches mlx_lm.
+from . import patches  # noqa: F401
+
 from .config import DSparkConfig
 from .dflash_model import DFlashConfig, DFlashDraftModel
 from .load import (
